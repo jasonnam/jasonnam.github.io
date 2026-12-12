@@ -206,3 +206,53 @@
   resize();
   animId = requestAnimationFrame(render);
 })();
+
+// Continuous superellipse clip-path fallback for browsers without CSS corner-shape
+(() => {
+  if (window.CSS && CSS.supports && CSS.supports('corner-shape', 'superellipse(2)')) return;
+
+  const N = 4.25;
+  const SEGMENTS = 20;
+
+  function buildSquirclePath(w, h) {
+    const rn = Math.min(w, h) / 2;
+    const corner = [];
+    for (let i = 0; i <= SEGMENTS; i += 1) {
+      const t = (Math.PI / 2) * (1 - i / SEGMENTS);
+      corner.push([
+        rn * (1 - Math.pow(Math.cos(t), 2 / N)),
+        rn * (1 - Math.pow(Math.sin(t), 2 / N))
+      ]);
+    }
+    const pts = [];
+    for (let i = 0; i < corner.length; i += 1) pts.push([w - corner[i][0], corner[i][1]]);
+    for (let i = corner.length - 1; i >= 0; i -= 1) pts.push([w - corner[i][0], h - corner[i][1]]);
+    for (let i = 0; i < corner.length; i += 1) pts.push([corner[i][0], h - corner[i][1]]);
+    for (let i = corner.length - 1; i >= 0; i -= 1) pts.push([corner[i][0], corner[i][1]]);
+    return `path('M${pts.map((p) => `${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join('L')}Z')`;
+  }
+
+  function applyTileSquircles() {
+    const frames = document.querySelectorAll('.tile-icon-frame');
+    for (let i = 0; i < frames.length; i += 1) {
+      const frame = frames[i];
+      const w = frame.offsetWidth;
+      const h = frame.offsetHeight;
+      if (!(w > 0 && h > 0)) continue;
+      const clip = buildSquirclePath(w, h);
+      frame.style.clipPath = clip;
+      frame.style.webkitClipPath = clip;
+      frame.dataset.squircle = 'true';
+      if (frame.parentElement && frame.parentElement.classList.contains('tile-icon-wrap')) {
+        frame.parentElement.dataset.squircle = 'true';
+      }
+    }
+  }
+
+  window.addEventListener('resize', applyTileSquircles, { passive: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyTileSquircles);
+  } else {
+    applyTileSquircles();
+  }
+})();

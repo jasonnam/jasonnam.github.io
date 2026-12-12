@@ -13,7 +13,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>남석현</title>
-  <meta name="description" content="남석현 (Jason Nam) — 소프트웨어 엔지니어 및 앱 크리에이터. 빠른 아이폰·아이패드·애플워치 메모 및 위젯 앱 치타노트(Cheetah Note), 방콕·쿠알라룸푸르 100% 오프라인 지하철 노선도 앱 시티 메트로(City Metro), iOS·macOS 네이티브 Git 클라이언트 Porcelain을 만듭니다.">
+  <meta name="description" content="남석현 (Jason Nam) — 소프트웨어 엔지니어 및 앱 크리에이터. 빠른 아이폰·아이패드·애플워치 메모 및 위젯 앱 치타노트(Cheetah Note), 방콕·쿠알라룸푸르 100% 오프라인 지하철 노선도 앱 시티 메트로(City Metro), iOS·macOS 네이티브 Git 클라이언트 Porcelain, 웹 픽셀·디더 스튜디오 Dotify를 만듭니다.">
   <meta name="author" content="남석현">
   <link rel="canonical" href="https://jasonnam.com/ko.html">
   <link rel="alternate" hreflang="en" href="https://jasonnam.com/">
@@ -25,7 +25,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jasonnam.com/ko.html">
   <meta property="og:title" content="남석현">
-  <meta property="og:description" content="소프트웨어 엔지니어 — 치타노트(Cheetah Note), 시티 메트로(City Metro), Porcelain 개발자.">
+  <meta property="og:description" content="소프트웨어 엔지니어 — 치타노트(Cheetah Note), 시티 메트로(City Metro), Porcelain, Dotify 개발자.">
   <meta property="og:image" content="https://jasonnam.com/android-chrome-384x384.png">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:locale:alternate" content="en_US">
@@ -35,7 +35,7 @@
   <meta name="twitter:site" content="@seokhyeoneee">
   <meta name="twitter:creator" content="@seokhyeoneee">
   <meta name="twitter:title" content="남석현">
-  <meta name="twitter:description" content="소프트웨어 엔지니어 — 치타노트(Cheetah Note), 시티 메트로(City Metro), Porcelain 개발자.">
+  <meta name="twitter:description" content="소프트웨어 엔지니어 — 치타노트(Cheetah Note), 시티 메트로(City Metro), Porcelain, Dotify 개발자.">
   <meta name="twitter:image" content="https://jasonnam.com/android-chrome-384x384.png">
 
   <!-- Favicon & PWA -->
@@ -55,7 +55,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="main.css?v=6.3">
+  <link rel="stylesheet" href="main.css?v=6.9">
   <style>
     :root {
       --font-family: "Pretendard Variable", Pretendard, 'Inter', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
@@ -73,7 +73,7 @@
     "url": "https://jasonnam.com/ko.html",
     "image": "https://jasonnam.com/android-chrome-384x384.png",
     "jobTitle": "소프트웨어 엔지니어 & 앱 크리에이터",
-    "description": "빠르고 직관적인 iOS, iPadOS, watchOS, macOS 네이티브 앱 — 치타노트(Cheetah Note), 시티 메트로(City Metro), Porcelain을 만드는 소프트웨어 엔지니어입니다.",
+    "description": "빠르고 직관적인 iOS, iPadOS, watchOS, macOS 네이티브 앱과 클라이언트 웹 스튜디오 — 치타노트(Cheetah Note), 시티 메트로(City Metro), Porcelain, Dotify를 만드는 소프트웨어 엔지니어입니다.",
     "email": "mailto:contact@jasonnam.com",
     "sameAs": [
       "https://github.com/jasonnam",
@@ -86,7 +86,8 @@
       "macOS 개발",
       "치타노트 (Cheetah Note)",
       "시티 메트로 (City Metro)",
-      "Porcelain"
+      "Porcelain",
+      "Dotify"
     ],
     "creator": [
       {
@@ -135,6 +136,19 @@
           "price": "0",
           "priceCurrency": "USD"
         }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Dotify",
+        "url": "https://jasonnam.com/apps/dotify/ko.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "description": "서버 전송 없이 브라우저에서 사진을 레트로 도트·디더 아트로 변환하고 1× 원본 PNG로 저장하는 스튜디오.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
       }
     ]
   }
@@ -166,26 +180,45 @@
     <section class="tiles-row" aria-label="Apps">
       <!-- Cheetah Note -->
       <a href="https://cheetahnote.com/ko.html" target="_blank" rel="noopener noreferrer" class="app-tile" data-app="cheetahnote" id="tile-cheetahnote">
-        <div class="tile-icon-frame">
-          <img src="assets/cheetahnote.png" alt="치타노트" class="tile-icon-img" width="76" height="76" loading="eager" decoding="async">
+        <div class="tile-icon-wrap">
+          <div class="tile-icon-frame">
+            <img src="assets/cheetahnote.png" alt="치타노트" class="tile-icon-img" width="76" height="76" loading="eager" decoding="async">
+          </div>
         </div>
         <span class="tile-label">치타노트</span>
       </a>
 
       <!-- City Metro -->
       <a href="https://citymetro.app/ko.html" target="_blank" rel="noopener noreferrer" class="app-tile" data-app="citymetro" id="tile-citymetro">
-        <div class="tile-icon-frame">
-          <img src="assets/citymetro.png" alt="시티 메트로" class="tile-icon-img" width="76" height="76" loading="eager" decoding="async">
+        <div class="tile-icon-wrap">
+          <div class="tile-icon-frame">
+            <img src="assets/citymetro.png" alt="시티 메트로" class="tile-icon-img" width="76" height="76" loading="eager" decoding="async">
+          </div>
         </div>
         <span class="tile-label">시티 메트로</span>
       </a>
 
       <!-- Porcelain -->
       <a href="apps/porcelain/ko.html" class="app-tile" data-app="porcelain" id="tile-porcelain">
-        <div class="tile-icon-frame">
-          <img src="assets/porcelain.png" alt="Porcelain" class="tile-icon-img" width="76" height="76" loading="eager" decoding="async">
+        <div class="tile-icon-wrap">
+          <div class="tile-icon-frame">
+            <img src="assets/porcelain.png" alt="Porcelain" class="tile-icon-img" width="76" height="76" loading="eager" decoding="async">
+          </div>
         </div>
         <span class="tile-label">Porcelain</span>
+      </a>
+
+      <!-- Dotify -->
+      <a href="apps/dotify/ko.html" class="app-tile" data-app="dotify" id="tile-dotify">
+        <div class="tile-icon-wrap">
+          <div class="tile-icon-frame">
+            <picture>
+              <source srcset="assets/dotify.png" media="(prefers-color-scheme: light)">
+              <img src="assets/dotify-dark.png" alt="Dotify" class="tile-icon-img" width="76" height="76" loading="eager" decoding="async">
+            </picture>
+          </div>
+        </div>
+        <span class="tile-label">Dotify</span>
       </a>
     </section>
 
@@ -197,6 +230,7 @@
         <li><strong>치타노트 (Cheetah Note)</strong>: 복잡한 폴더나 회원가입 없이 즉시 실행해 기록하는 아이폰·아이패드·애플워치 메모 앱입니다. 홈 화면 및 잠금 화면 위젯, iCloud 동기화, 수정 기록 복원, Siri 단축어를 무료로 제공합니다 (https://cheetahnote.com/ko.html).</li>
         <li><strong>시티 메트로 (City Metro)</strong>: 유심이나 와이파이 없이 100% 오프라인으로 작동하는 방콕(BTS, MRT, 공항철도 ARL, SRT) 및 쿠알라룸푸르(LRT, MRT, 모노레일, KTM, ERL) 통합 지하철 노선도·환승 경로·요금·첫차/막차 시간표·출구 안내 앱입니다 (https://citymetro.app/ko.html).</li>
         <li><strong>Porcelain</strong>: libgit2 엔진 기반의 iPhone, iPad, Mac용 네이티브 Git 클라이언트로 통합 Diff 뷰어, 파일별 스테이징, 브랜치 관리, iOS 파일 앱 연동 및 하드웨어 키체인 보안을 제공합니다 (https://jasonnam.com/apps/porcelain/ko.html).</li>
+        <li><strong>Dotify</strong>: 서버 전송 없이 브라우저 내에서 사진을 레트로 도트·디더 아트로 변환하고 1× 원본 PNG로 저장하는 웹 스튜디오입니다 (https://jasonnam.com/apps/dotify/ko.html).</li>
       </ul>
     </section>
   </main>
@@ -234,6 +268,6 @@
   </footer>
 
   <!-- Script -->
-  <script src="main.js?v=5.8"></script>
+  <script src="main.js?v=6.0"></script>
 </body>
 </html>

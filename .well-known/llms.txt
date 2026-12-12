@@ -1,6 +1,6 @@
 # Jason Nam (남석현)
 
-> Software Engineer and independent creator of native iOS, iPadOS, watchOS, and macOS applications focused on speed, offline reliability, and privacy-first design: Cheetah Note, City Metro (Bangkok & Kuala Lumpur), and Porcelain.
+> Software Engineer and independent creator of native iOS, iPadOS, watchOS, and macOS applications and client-side creative web tools focused on speed, offline reliability, and privacy-first design: Cheetah Note, City Metro (Bangkok & Kuala Lumpur), Porcelain, and Dotify.
 
 - Website (English): https://jasonnam.com/
 - Website (Korean): https://jasonnam.com/ko.html
@@ -59,3 +59,18 @@
   - Direct HTTPS remote sync (fetch, pull, push) compatible with GitHub, GitLab, Bitbucket, Codeberg, Forgejo, Gitea, and self-hosted Git servers
   - Hardware-backed on-device credential security via Apple Keychain (`kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`)
   - iOS Files app & document-in-place integration for external code editors
+
+### 4. Dotify
+- **Website**: https://jasonnam.com/apps/dotify/ (Korean: https://jasonnam.com/apps/dotify/ko.html)
+- **Platforms**: Web (Desktop, iPhone, iPad — responsive browser application)
+- **Category**: Creative Tools / Pixel Art & Dither Web Studio
+- **Price**: Free (100% client-side, zero uploads, zero accounts, zero tracking)
+- **Summary**: A fast, zero-upload browser studio that transforms photos and live camera frames into crisp pixel art and dithered dot grids locally on the device.
+- **Key Features**:
+  - Real-time dithering algorithms: Bayer (Retro), Atkinson (Crisp), and Clean quantization
+  - 7 curated color palettes (True, Arcade, Film, Riso, Sunset, Pastel, Mono)
+  - 4 dot shapes: Square, Circle, Grid, and Halftone
+  - Live pixel camera capture alongside image upload and drag-and-drop (PNG, JPG, WebP, GIF, AVIF up to 25 MB)
+  - Interactive press-and-hold and draggable split compare divider against the original photo
+  - Export modes: HD PNG (1200 px), Print Card (editorial spec sheet), and 1× Raw Pixel PNG
+  - Adaptive dark & light themes with English and Korean localization

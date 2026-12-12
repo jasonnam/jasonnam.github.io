@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; media-src 'self' mediastream: blob:; object-src 'none'; base-uri 'none'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta id="d-theme-meta" name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Dotify — 픽셀 &amp; 디더 스튜디오</title>
+  <meta name="author" content="남석현 (Jason Nam)" />
+  <meta name="description" content="브라우저에서 사진이나 이미지를 레트로 도트·디더 아트로 변환해 PNG로 저장하는 클라이언트 전용 스튜디오." />
+  <link rel="canonical" href="https://jasonnam.com/apps/dotify/ko.html" />
+  <link rel="alternate" hreflang="en" href="https://jasonnam.com/apps/dotify/" />
+  <link rel="alternate" hreflang="ko" href="https://jasonnam.com/apps/dotify/ko.html" />
+  <link rel="alternate" hreflang="x-default" href="https://jasonnam.com/apps/dotify/" />
+  <link rel="alternate" type="text/markdown" href="https://jasonnam.com/llms.txt" title="LLM Context" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dotify" />
+  <meta property="og:title" content="Dotify — 픽셀 &amp; 디더 스튜디오" />
+  <meta property="og:description" content="서버 전송 없이 기기 내에서 바로 도트화·디더링·1× 원본 PNG 저장을 지원합니다." />
+  <meta property="og:image" content="https://jasonnam.com/apps/dotify/assets/icon.png" />
+  <meta property="og:url" content="https://jasonnam.com/apps/dotify/ko.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@seokhyeoneee" />
+  <meta name="twitter:creator" content="@seokhyeoneee" />
+  <meta name="twitter:title" content="Dotify — 픽셀 &amp; 디더 스튜디오" />
+  <meta name="twitter:description" content="서버 전송 없이 기기 내에서 바로 도트화·디더링·실시간 도트 카메라·1× 원본 PNG 저장을 지원하는 스튜디오." />
+  <meta name="twitter:image" content="https://jasonnam.com/apps/dotify/assets/icon.png" />
+  <link rel="stylesheet" href="./dotify.min.css?v=38" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Dotify",
+        "url": "https://jasonnam.com/apps/dotify/ko.html",
+        "description": "서버 전송 없이 브라우저에서 사진을 레트로 도트·디더 아트로 변환하고 7가지 팔레트, 4가지 도트 형태, 실시간 도트 카메라, 스플릿 비교 및 1× 원본 PNG 저장을 지원하는 스튜디오.",
+        "applicationCategory": "MultimediaApplication",
+        "browserRequirements": "HTML5 Canvas 및 JavaScript 필요",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "남석현",
+          "alternateName": "Jason Nam",
+          "url": "https://jasonnam.com/ko.html"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "사진이나 카메라 영상이 서버로 전송되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. Dotify는 모든 이미지 변환과 실시간 도트 카메라 처리를 브라우저 기기 내에서만 100% 로컬로 수행하며 서버 전송이나 추적이 전혀 없습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "어떤 해상도와 포맷으로 저장할 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "1200px 고해상도 PNG, 컬러 스와치가 포함된 프린트 카드, 그리고 도트 격자 1:1 픽셀 그대로의 원본 1× PNG 저장을 지원합니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="d-app">
+    <main class="d-shell">
+      <header class="d-titlebar">
+        <div class="d-side">
+          <a href="../../ko.html" class="d-btn d-icon-btn d-nav-back" title="홈으로" aria-label="남석현 홈으로 돌아가기">
+            <span data-d-icon="arrow-left" data-size="16"></span>
+          </a>
+        </div>
+
+        <div class="d-center">
+          <h1 class="d-title">Dotify</h1>
+          <span id="d-readout" class="d-readout">104×104 · 0.0ms</span>
+        </div>
+
+        <div class="d-side d-side--end">
+          <button id="d-btn-settings" type="button" class="d-btn d-icon-btn" title="설정" aria-label="설정">
+            <span data-d-icon="sliders" data-size="15"></span>
+          </button>
+        </div>
+      </header>
+
+      <input id="d-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" class="d-file-input" aria-label="이미지 파일 선택" />
+      <input id="d-cam-file" type="file" accept="image/*" capture="environment" class="d-file-input" aria-label="카메라 촬영" />
+
+      <section class="d-stage" aria-label="캔버스">
+        <div id="d-vf" class="d-viewfinder">
+          <video id="d-cam-vid" class="d-hidden" playsinline muted autoplay></video>
+          <canvas id="d-orig" class="d-hidden"></canvas>
+          <canvas id="d-out"></canvas>
+          <span id="d-live-pill" class="d-live-pill" hidden><i class="d-live-dot" aria-hidden="true"></i>LIVE</span>
+          <span id="d-hold-pill" class="d-hold-pill" hidden>원본</span>
+          <div id="d-cam-hud" class="d-cam-hud" hidden>
+            <button id="d-cam-flip" type="button" class="d-btn d-icon-btn d-cam-ctrl" aria-label="카메라 전환"><span data-d-icon="refresh" data-size="16"></span></button>
+            <button id="d-cam-shutter" type="button" class="d-shutter" aria-label="촬영"><span class="d-shutter-core"></span></button>
+            <button id="d-cam-close" type="button" class="d-btn d-icon-btn d-cam-ctrl" aria-label="카메라 닫기"><span data-d-icon="close" data-size="16"></span></button>
+          </div>
+          <div id="d-split-line" class="d-split-line" role="slider" aria-label="원본 비교 분할선" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" tabindex="0" hidden>
+            <div class="d-split-handle">◀▶</div>
+          </div>
+        </div>
+        <p id="d-caption" class="d-caption">길게 눌러 원본 비교</p>
+      </section>
+
+      <footer class="d-deck">
+        <div id="d-presets" class="d-preset-strip" role="toolbar" aria-label="도트 팔레트"></div>
+
+        <div class="d-params">
+          <div class="d-row">
+            <span class="d-row-label">크기</span>
+            <div class="d-inline-val">
+              <div id="d-dot-slider" class="d-slider-hit">
+                <div class="d-slider-track">
+                  <div class="d-slider-fill"></div>
+                  <div class="d-slider-thumb"></div>
+                </div>
+              </div>
+              <span id="d-dot-val" class="d-val">104</span>
+            </div>
+          </div>
+
+          <div class="d-row">
+            <span class="d-row-label">디더</span>
+            <div id="d-seg-dither" class="d-seg">
+              <button type="button" class="d-seg-btn" data-value="bayer">레트로</button>
+              <button type="button" class="d-seg-btn" data-value="atkinson">선명</button>
+              <button type="button" class="d-seg-btn" data-value="clean">깔끔</button>
+            </div>
+          </div>
+
+          <div class="d-row">
+            <span class="d-row-label">형태</span>
+            <div id="d-seg-shape" class="d-seg">
+              <button type="button" class="d-seg-btn" data-value="square">네모</button>
+              <button type="button" class="d-seg-btn" data-value="circle">원형</button>
+              <button type="button" class="d-seg-btn" data-value="grid">격자</button>
+              <button type="button" class="d-seg-btn" data-value="halftone">망점</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-deck-actions">
+          <button id="d-btn-cam" type="button" class="d-btn d-icon-btn d-deck-btn d-cam-btn" title="실시간 카메라" aria-label="실시간 도트 카메라">
+            <span data-d-icon="camera" data-size="18"></span>
+          </button>
+          <button id="d-btn-upload" type="button" class="d-btn d-deck-btn">
+            <span data-d-icon="upload" data-size="15"></span>
+            <span>사진 불러오기</span>
+          </button>
+          <button id="d-btn-save" type="button" class="d-btn d-btn-primary d-deck-btn">
+            <span data-d-icon="download" data-size="15"></span>
+            <span>저장</span>
+          </button>
+        </div>
+      </footer>
+
+      <section class="d-sr-only" aria-label="Dotify 소개">
+        <h2>Dotify — 픽셀 &amp; 디더 스튜디오</h2>
+        <p>남석현(Jason Nam)이 만든 서버 전송 없는 클라이언트 전용 픽셀·디더 웹 스튜디오입니다. 모든 사진 변환과 실시간 카메라 처리는 기기 내에서만 실행됩니다.</p>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="d-sheet" class="d-sheet" tabindex="-1" aria-label="Dotify 설정">
+    <div class="d-sheet-head">
+      <h2 class="d-sheet-title">설정</h2>
+      <button id="d-sheet-close" type="button" class="d-btn d-sheet-close" aria-label="닫기">
+        <span data-d-icon="close" data-size="16"></span>
+      </button>
+    </div>
+    <div class="d-sheet-body">
+      <div class="d-sheet-section">
+        <div class="d-sheet-group">
+          <span class="d-sheet-label">테마</span>
+          <div id="d-sheet-theme" class="d-seg">
+            <button type="button" class="d-seg-btn" data-value="dark">다크</button>
+            <button type="button" class="d-seg-btn" data-value="light">라이트</button>
+          </div>
+        </div>
+
+        <div class="d-sheet-group">
+          <span class="d-sheet-label">저장 해상도</span>
+          <div id="d-sheet-export" class="d-seg">
+            <button type="button" class="d-seg-btn" data-value="hd">고해상도</button>
+            <button type="button" class="d-seg-btn" data-value="card">프린트 카드</button>
+            <button type="button" class="d-seg-btn" data-value="1x">원본 1×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-sheet-section d-sheet-section--rows">
+        <div class="d-sheet-row">
+          <span class="d-sheet-row-label">스플릿 비교 디바이더</span>
+          <button id="d-sheet-split" type="button" class="d-switch" role="switch" aria-label="스플릿 비교"><span class="d-switch-knob"></span></button>
+        </div>
+
+        <div class="d-sheet-row">
+          <span class="d-sheet-row-label">기계식 틱 사운드</span>
+          <button id="d-sheet-sound" type="button" class="d-switch" role="switch" aria-label="틱 사운드"><span class="d-switch-knob"></span></button>
+        </div>
+
+        <div class="d-sheet-row">
+          <span class="d-sheet-row-label">언어 (Language)</span>
+          <select id="d-sheet-lang" class="d-select" aria-label="언어">
+            <option value="ko" selected>한국어</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="d-toast" class="d-toast" role="status" aria-live="polite"></div>
+
+  <script src="./dotify.min.js?v=42" defer></script>
+</body>
+</html>

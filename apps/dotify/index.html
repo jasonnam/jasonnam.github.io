@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; media-src 'self' mediastream: blob:; object-src 'none'; base-uri 'none'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta id="d-theme-meta" name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Dotify — Pixel &amp; Dither Studio</title>
+  <meta name="author" content="Jason Nam" />
+  <meta name="description" content="Convert photos into crisp retro pixel art and dithered dot grids offline in your browser. Supports Bayer, Atkinson dithering, custom palettes, split compare, and 1× raw PNG export." />
+  <link rel="canonical" href="https://jasonnam.com/apps/dotify/" />
+  <link rel="alternate" hreflang="en" href="https://jasonnam.com/apps/dotify/" />
+  <link rel="alternate" hreflang="ko" href="https://jasonnam.com/apps/dotify/ko.html" />
+  <link rel="alternate" hreflang="x-default" href="https://jasonnam.com/apps/dotify/" />
+  <link rel="alternate" type="text/markdown" href="https://jasonnam.com/llms.txt" title="LLM Context" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dotify" />
+  <meta property="og:title" content="Dotify — Pixel &amp; Dither Studio" />
+  <meta property="og:description" content="Client-side photo-to-pixel studio with Bayer &amp; Atkinson dithering and crisp 1× raw export." />
+  <meta property="og:image" content="https://jasonnam.com/apps/dotify/assets/icon.png" />
+  <meta property="og:url" content="https://jasonnam.com/apps/dotify/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@seokhyeoneee" />
+  <meta name="twitter:creator" content="@seokhyeoneee" />
+  <meta name="twitter:title" content="Dotify — Pixel &amp; Dither Studio" />
+  <meta name="twitter:description" content="Client-side photo-to-pixel studio with Bayer &amp; Atkinson dithering, live camera, and crisp 1× raw PNG export." />
+  <meta name="twitter:image" content="https://jasonnam.com/apps/dotify/assets/icon.png" />
+  <link rel="stylesheet" href="./dotify.min.css?v=38" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Dotify",
+        "url": "https://jasonnam.com/apps/dotify/",
+        "description": "Zero-upload client-side photo-to-pixel studio featuring Bayer and Atkinson dithering, 7 curated color palettes, 4 dot shapes, live pixel camera, split compare, and HD / 1× raw PNG export.",
+        "applicationCategory": "MultimediaApplication",
+        "browserRequirements": "Requires HTML5 Canvas and JavaScript",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Jason Nam",
+          "url": "https://jasonnam.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my photos uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Dotify processes every photo and live camera frame 100% locally in your browser with zero uploads and strict Content-Security-Policy isolation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What export formats does Dotify support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dotify exports high-resolution 1200px PNGs, editorial Print Cards with color swatches, and pixel-accurate 1× raw dot PNGs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="d-app">
+    <main class="d-shell">
+      <header class="d-titlebar">
+        <div class="d-side">
+          <a href="../../" class="d-btn d-icon-btn d-nav-back" title="Home" aria-label="Back to Jason Nam">
+            <span data-d-icon="arrow-left" data-size="16"></span>
+          </a>
+        </div>
+
+        <div class="d-center">
+          <h1 class="d-title">Dotify</h1>
+          <span id="d-readout" class="d-readout">104×104 · 0.0ms</span>
+        </div>
+
+        <div class="d-side d-side--end">
+          <button id="d-btn-settings" type="button" class="d-btn d-icon-btn" title="Settings" aria-label="Settings">
+            <span data-d-icon="sliders" data-size="15"></span>
+          </button>
+        </div>
+      </header>
+
+      <input id="d-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" class="d-file-input" aria-label="Choose image file" />
+      <input id="d-cam-file" type="file" accept="image/*" capture="environment" class="d-file-input" aria-label="Take photo" />
+
+      <section class="d-stage" aria-label="Canvas">
+        <div id="d-vf" class="d-viewfinder">
+          <video id="d-cam-vid" class="d-hidden" playsinline muted autoplay></video>
+          <canvas id="d-orig" class="d-hidden"></canvas>
+          <canvas id="d-out"></canvas>
+          <span id="d-live-pill" class="d-live-pill" hidden><i class="d-live-dot" aria-hidden="true"></i>LIVE</span>
+          <span id="d-hold-pill" class="d-hold-pill" hidden>Original</span>
+          <div id="d-cam-hud" class="d-cam-hud" hidden>
+            <button id="d-cam-flip" type="button" class="d-btn d-icon-btn d-cam-ctrl" aria-label="Flip camera"><span data-d-icon="refresh" data-size="16"></span></button>
+            <button id="d-cam-shutter" type="button" class="d-shutter" aria-label="Capture photo"><span class="d-shutter-core"></span></button>
+            <button id="d-cam-close" type="button" class="d-btn d-icon-btn d-cam-ctrl" aria-label="Close camera"><span data-d-icon="close" data-size="16"></span></button>
+          </div>
+          <div id="d-split-line" class="d-split-line" role="slider" aria-label="Split compare divider" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" tabindex="0" hidden>
+            <div class="d-split-handle">◀▶</div>
+          </div>
+        </div>
+        <p id="d-caption" class="d-caption">Press &amp; hold to compare</p>
+      </section>
+
+      <footer class="d-deck">
+        <div id="d-presets" class="d-preset-strip" role="toolbar" aria-label="Color Palettes"></div>
+
+        <div class="d-params">
+          <div class="d-row">
+            <span class="d-row-label">Size</span>
+            <div class="d-inline-val">
+              <div id="d-dot-slider" class="d-slider-hit">
+                <div class="d-slider-track">
+                  <div class="d-slider-fill"></div>
+                  <div class="d-slider-thumb"></div>
+                </div>
+              </div>
+              <span id="d-dot-val" class="d-val">104</span>
+            </div>
+          </div>
+
+          <div class="d-row">
+            <span class="d-row-label">Dither</span>
+            <div id="d-seg-dither" class="d-seg">
+              <button type="button" class="d-seg-btn" data-value="bayer">Retro</button>
+              <button type="button" class="d-seg-btn" data-value="atkinson">Crisp</button>
+              <button type="button" class="d-seg-btn" data-value="clean">Clean</button>
+            </div>
+          </div>
+
+          <div class="d-row">
+            <span class="d-row-label">Shape</span>
+            <div id="d-seg-shape" class="d-seg">
+              <button type="button" class="d-seg-btn" data-value="square">Square</button>
+              <button type="button" class="d-seg-btn" data-value="circle">Circle</button>
+              <button type="button" class="d-seg-btn" data-value="grid">Grid</button>
+              <button type="button" class="d-seg-btn" data-value="halftone">Halftone</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-deck-actions">
+          <button id="d-btn-cam" type="button" class="d-btn d-icon-btn d-deck-btn d-cam-btn" title="Live camera" aria-label="Live dot camera">
+            <span data-d-icon="camera" data-size="18"></span>
+          </button>
+          <button id="d-btn-upload" type="button" class="d-btn d-deck-btn">
+            <span data-d-icon="upload" data-size="15"></span>
+            <span>Open Photo</span>
+          </button>
+          <button id="d-btn-save" type="button" class="d-btn d-btn-primary d-deck-btn">
+            <span data-d-icon="download" data-size="15"></span>
+            <span>Save</span>
+          </button>
+        </div>
+      </footer>
+
+      <section class="d-sr-only" aria-label="About Dotify">
+        <h2>Dotify — Pixel &amp; Dither Studio</h2>
+        <p>Dotify is a client-side web studio created by Jason Nam for transforming photos and live camera feeds into crisp retro pixel art and dithered grids locally without server uploads.</p>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="d-sheet" class="d-sheet" tabindex="-1" aria-label="Dotify Settings">
+    <div class="d-sheet-head">
+      <h2 class="d-sheet-title">Settings</h2>
+      <button id="d-sheet-close" type="button" class="d-btn d-sheet-close" aria-label="Close">
+        <span data-d-icon="close" data-size="16"></span>
+      </button>
+    </div>
+    <div class="d-sheet-body">
+      <div class="d-sheet-section">
+        <div class="d-sheet-group">
+          <span class="d-sheet-label">Theme</span>
+          <div id="d-sheet-theme" class="d-seg">
+            <button type="button" class="d-seg-btn" data-value="dark">Dark</button>
+            <button type="button" class="d-seg-btn" data-value="light">Light</button>
+          </div>
+        </div>
+
+        <div class="d-sheet-group">
+          <span class="d-sheet-label">Export</span>
+          <div id="d-sheet-export" class="d-seg">
+            <button type="button" class="d-seg-btn" data-value="hd">HD PNG</button>
+            <button type="button" class="d-seg-btn" data-value="card">Print Card</button>
+            <button type="button" class="d-seg-btn" data-value="1x">1× Raw</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-sheet-section d-sheet-section--rows">
+        <div class="d-sheet-row">
+          <span class="d-sheet-row-label">Split Compare Divider</span>
+          <button id="d-sheet-split" type="button" class="d-switch" role="switch" aria-label="Split compare"><span class="d-switch-knob"></span></button>
+        </div>
+
+        <div class="d-sheet-row">
+          <span class="d-sheet-row-label">Tactile Tick Audio</span>
+          <button id="d-sheet-sound" type="button" class="d-switch" role="switch" aria-label="Tactile tick audio"><span class="d-switch-knob"></span></button>
+        </div>
+
+        <div class="d-sheet-row">
+          <span class="d-sheet-row-label">Language</span>
+          <select id="d-sheet-lang" class="d-select" aria-label="Language">
+            <option value="en" selected>English</option>
+            <option value="ko">한국어</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="d-toast" class="d-toast" role="status" aria-live="polite"></div>
+
+  <script src="./dotify.min.js?v=42" defer></script>
+</body>
+</html>
