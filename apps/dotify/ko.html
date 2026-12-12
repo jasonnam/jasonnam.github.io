@@ -32,7 +32,7 @@
   <meta name="twitter:title" content="Dotify — 픽셀 &amp; 디더 스튜디오" />
   <meta name="twitter:description" content="서버 전송 없이 기기 내에서 바로 도트화·디더링·실시간 도트 카메라·1× 원본 PNG 저장을 지원하는 스튜디오." />
   <meta name="twitter:image" content="https://jasonnam.com/apps/dotify/assets/icon.png" />
-  <link rel="stylesheet" href="./dotify.min.css?v=38" />
+  <link rel="stylesheet" href="./dotify.min.css?v=41" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -94,7 +94,10 @@
 
         <div class="d-center">
           <h1 class="d-title">Dotify</h1>
-          <span id="d-readout" class="d-readout">104×104 · 0.0ms</span>
+          <div class="d-readout-row">
+            <span id="d-live-pill" class="d-live-pill" hidden><i class="d-live-dot" aria-hidden="true"></i>LIVE</span>
+            <span id="d-readout" class="d-readout">104×104 · 0.0ms</span>
+          </div>
         </div>
 
         <div class="d-side d-side--end">
@@ -112,13 +115,7 @@
           <video id="d-cam-vid" class="d-hidden" playsinline muted autoplay></video>
           <canvas id="d-orig" class="d-hidden"></canvas>
           <canvas id="d-out"></canvas>
-          <span id="d-live-pill" class="d-live-pill" hidden><i class="d-live-dot" aria-hidden="true"></i>LIVE</span>
           <span id="d-hold-pill" class="d-hold-pill" hidden>원본</span>
-          <div id="d-cam-hud" class="d-cam-hud" hidden>
-            <button id="d-cam-flip" type="button" class="d-btn d-icon-btn d-cam-ctrl" aria-label="카메라 전환"><span data-d-icon="refresh" data-size="16"></span></button>
-            <button id="d-cam-shutter" type="button" class="d-shutter" aria-label="촬영"><span class="d-shutter-core"></span></button>
-            <button id="d-cam-close" type="button" class="d-btn d-icon-btn d-cam-ctrl" aria-label="카메라 닫기"><span data-d-icon="close" data-size="16"></span></button>
-          </div>
           <div id="d-split-line" class="d-split-line" role="slider" aria-label="원본 비교 분할선" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" tabindex="0" hidden>
             <div class="d-split-handle">◀▶</div>
           </div>
@@ -176,7 +173,18 @@
             <span>저장</span>
           </button>
         </div>
+
+        <div class="d-cam-hints" aria-hidden="true">
+          <span class="d-cam-hint"><kbd>Space</kbd> 촬영</span>
+          <span class="d-cam-hint"><kbd>Esc</kbd> 닫기</span>
+        </div>
       </footer>
+
+      <div id="d-cam-hud" class="d-cam-bar" role="toolbar" aria-label="카메라 컨트롤" hidden>
+        <button id="d-cam-close" type="button" class="d-btn d-icon-btn d-cam-ctrl" title="카메라 닫기" aria-label="카메라 닫기"><span data-d-icon="close" data-size="16"></span></button>
+        <button id="d-cam-shutter" type="button" class="d-shutter" title="촬영" aria-label="촬영"><span class="d-shutter-core"></span></button>
+        <button id="d-cam-flip" type="button" class="d-btn d-icon-btn d-cam-ctrl" title="카메라 전환" aria-label="카메라 전환"><span data-d-icon="refresh" data-size="16"></span></button>
+      </div>
 
       <section class="d-sr-only" aria-label="Dotify 소개">
         <h2>Dotify — 픽셀 &amp; 디더 스튜디오</h2>
@@ -236,6 +244,6 @@
 
   <div id="d-toast" class="d-toast" role="status" aria-live="polite"></div>
 
-  <script src="./dotify.min.js?v=42" defer></script>
+  <script src="./dotify.min.js?v=45" defer></script>
 </body>
 </html>

@@ -32,7 +32,7 @@
   <meta name="twitter:title" content="Dotify — Pixel &amp; Dither Studio" />
   <meta name="twitter:description" content="Client-side photo-to-pixel studio with Bayer &amp; Atkinson dithering, live camera, and crisp 1× raw PNG export." />
   <meta name="twitter:image" content="https://jasonnam.com/apps/dotify/assets/icon.png" />
-  <link rel="stylesheet" href="./dotify.min.css?v=38" />
+  <link rel="stylesheet" href="./dotify.min.css?v=41" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -93,7 +93,10 @@
 
         <div class="d-center">
           <h1 class="d-title">Dotify</h1>
-          <span id="d-readout" class="d-readout">104×104 · 0.0ms</span>
+          <div class="d-readout-row">
+            <span id="d-live-pill" class="d-live-pill" hidden><i class="d-live-dot" aria-hidden="true"></i>LIVE</span>
+            <span id="d-readout" class="d-readout">104×104 · 0.0ms</span>
+          </div>
         </div>
 
         <div class="d-side d-side--end">
@@ -111,13 +114,7 @@
           <video id="d-cam-vid" class="d-hidden" playsinline muted autoplay></video>
           <canvas id="d-orig" class="d-hidden"></canvas>
           <canvas id="d-out"></canvas>
-          <span id="d-live-pill" class="d-live-pill" hidden><i class="d-live-dot" aria-hidden="true"></i>LIVE</span>
           <span id="d-hold-pill" class="d-hold-pill" hidden>Original</span>
-          <div id="d-cam-hud" class="d-cam-hud" hidden>
-            <button id="d-cam-flip" type="button" class="d-btn d-icon-btn d-cam-ctrl" aria-label="Flip camera"><span data-d-icon="refresh" data-size="16"></span></button>
-            <button id="d-cam-shutter" type="button" class="d-shutter" aria-label="Capture photo"><span class="d-shutter-core"></span></button>
-            <button id="d-cam-close" type="button" class="d-btn d-icon-btn d-cam-ctrl" aria-label="Close camera"><span data-d-icon="close" data-size="16"></span></button>
-          </div>
           <div id="d-split-line" class="d-split-line" role="slider" aria-label="Split compare divider" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" tabindex="0" hidden>
             <div class="d-split-handle">◀▶</div>
           </div>
@@ -175,7 +172,18 @@
             <span>Save</span>
           </button>
         </div>
+
+        <div class="d-cam-hints" aria-hidden="true">
+          <span class="d-cam-hint"><kbd>Space</kbd> Capture</span>
+          <span class="d-cam-hint"><kbd>Esc</kbd> Close</span>
+        </div>
       </footer>
+
+      <div id="d-cam-hud" class="d-cam-bar" role="toolbar" aria-label="Camera controls" hidden>
+        <button id="d-cam-close" type="button" class="d-btn d-icon-btn d-cam-ctrl" title="Close camera" aria-label="Close camera"><span data-d-icon="close" data-size="16"></span></button>
+        <button id="d-cam-shutter" type="button" class="d-shutter" title="Capture photo" aria-label="Capture photo"><span class="d-shutter-core"></span></button>
+        <button id="d-cam-flip" type="button" class="d-btn d-icon-btn d-cam-ctrl" title="Flip camera" aria-label="Flip camera"><span data-d-icon="refresh" data-size="16"></span></button>
+      </div>
 
       <section class="d-sr-only" aria-label="About Dotify">
         <h2>Dotify — Pixel &amp; Dither Studio</h2>
@@ -235,6 +243,6 @@
 
   <div id="d-toast" class="d-toast" role="status" aria-live="polite"></div>
 
-  <script src="./dotify.min.js?v=42" defer></script>
+  <script src="./dotify.min.js?v=45" defer></script>
 </body>
 </html>

@@ -17,10 +17,10 @@
   --porcelain-tile-bg: rgba(255, 255, 255, 0.055);
   --tile-label-color: #e6ecf5;
 
-  --control-bg: rgba(14, 18, 28, 0.56);
-  --control-border: rgba(255, 255, 255, 0.12);
+  --control-bg: rgba(14, 18, 28, 0.64);
+  --control-border: rgba(255, 255, 255, 0.13);
   --control-hover: rgba(255, 255, 255, 0.13);
-  --control-shadow: 0 8px 22px -4px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+  --control-shadow: 0 8px 22px -4px rgba(0, 0, 0, 0.52);
 
   --social-bg: rgba(14, 18, 28, 0.62);
   --social-border: rgba(255, 255, 255, 0.15);
@@ -55,7 +55,7 @@
     --control-bg: rgba(255, 255, 255, 0.78);
     --control-border: rgba(15, 23, 42, 0.09);
     --control-hover: rgba(15, 23, 42, 0.075);
-    --control-shadow: 0 6px 18px -3px rgba(15, 23, 42, 0.06), inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+    --control-shadow: 0 6px 18px -3px rgba(15, 23, 42, 0.08);
 
     --social-bg: rgba(255, 255, 255, 0.85);
     --social-border: rgba(15, 23, 42, 0.11);
@@ -176,6 +176,8 @@ body {
   align-items: center;
   height: 38px;
   background: var(--control-bg);
+  background-clip: padding-box;
+  -webkit-background-clip: padding-box;
   border: 1px solid var(--control-border);
   box-shadow: var(--control-shadow);
   border-radius: var(--radius-pill);
